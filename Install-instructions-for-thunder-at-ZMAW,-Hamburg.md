@@ -22,17 +22,53 @@ Here, this looks like this:
 
 Additionally use netcdf and hdf5 from:
 
-    export NETCDFCROOT=/sw/squeeze-x64/netcdf-latest-static-intel15/
-    export NETCDFFROOT=/sw/squeeze-x64/netcdf_fortran-latest-static-intel15/
+    export NETCDFCROOT=/sw/squeeze-x64/netcdf-4.3.3.1-static/
+    export NETCDFFROOT=/sw/squeeze-x64/netcdf_fortran-4.2-static-intel15/
     export HDF5ROOT=/sw/squeeze-x64/hdf5-latest-static/
+    export SZIPROOT=/sw/squeeze-x64/szip-latest-static/
 
+I had problems with netcdf-latest.
+First of all latest does not point to the latest versions.
+Secondly, I had no luck with the most current versions either.... I could not resolve some issues with intel_memmove.  
+For now, please just use those listed above
 
-
-## Install the PETSc library:
-You may put it wherever, but lets use `$HOME/libs` here...
+You may put your custom libraries wherever, but lets use `$HOME/libs` here...
 
     export MYLIBS=$HOME/libs
     mkdir -p $MYLIBS
+
+
+## Install CMAKE
+Depending on your version of Cmake, you may need to install cmake first.  
+The TenStream solver needs at least CMAKE version > 2.8.10:  
+In order to check your version, try:
+
+    cmake --version
+
+Here follows a short description on how to install a recent version of cmake:
+
+First download source code and unpack it (look at the webpage for the current version of CMAKE):
+    
+    cd $MYLIBS
+    wget http://www.cmake.org/files/v3.1/cmake-3.1.0.tar.gz
+    tar -xzf cmake-3.1.0.tar.gz
+    ln -s cmake-3.1.0 cmake-latest
+    cd cmake-3.1.0
+
+Then build cmake with the `$(current_dir/install)` as prefix:
+    cat > configure_command.sh << EOF
+    ./configure --prefix=$(pwd)/install
+    EOF
+
+    bash configure_command.sh && make install
+
+
+Finally expand your `$PATH` variable to recognize it as the default cmake:
+
+    export PATH=$MYLIBS/cmake-latest/install/bin:$PATH
+
+
+## Install the PETSc library:
 
 Download the master branch:
 
@@ -66,6 +102,7 @@ We may just put this into a config file:
       --with-valgrind-dir=/usr            \
       --with-netcdf-dir=$NETCDFCROOT      \
       --with-hdf5-dir=$HDF5ROOT           \
+      LIBS="-LSZIPROOT/lib -lsz "
       COPTFLAGS='-O0 -mkl' \
       FOPTFLAGS='-O0 -mkl' \
       \
@@ -87,6 +124,7 @@ We may just put this into a config file:
       --with-valgrind-dir=/usr            \
       --with-netcdf-dir=$NETCDFCROOT      \
       --with-hdf5-dir=$HDF5ROOT           \
+      LIBS="-LSZIPROOT/lib -lsz "
       COPTFLAGS='-O3 -no-prec-div -mkl -fno-omit-frame-pointer' \
       FOPTFLAGS='-O3 -no-prec-div -mkl -fno-omit-frame-pointer' \
       \
@@ -115,7 +153,7 @@ Which may output something like this:
     
 
 
-### Let's put this into a init file:
+### Let's put the paths and variables into a init file:
  
     cat > $HOME/.init_tenstr_env << EOFINIT
     
@@ -131,9 +169,22 @@ Which may output something like this:
     export PETSC_DIR=$MYLIBS/petsc
     export PETSC_ARCH=debug
 
-    export PATH=$MYLIBS/cmake/install/bin:$PATH
+    export PATH=$MYLIBS/cmake-latest/install/bin:$PATH
 
     EOFINIT
+
+You may also call that on login:
+
+    cat >> $HOME/.bashrc << EOF
+
+    # If this is a interactive shell, load tenstream environment 
+    if [ -n "$BASH" -a -n "$PS1" ];then
+      source ~/.init_tenstr_env
+    fi
+    
+    EOF
+
+You may want to copy the environment script to scratch/work -- as we can not read $HOME from cluster jobs.
 
 
 ## Install the TenStream lib:
@@ -155,10 +206,11 @@ You should be ready to compile with:
 
     make -j 8
 
-The site specific installation procedure end here and you may head on to the more general part of how to use the TenStream solver.
+The site specific installation procedure ends here and you may head on to the more general part on how to use the TenStream solver.
 
 Just one more thing...  
-You may not yet know why you would want to use already pre-existing Lookuptables (see general install instructions) but for the thunder cluster, please add the following line to your `$HOME/.petscrc`:
+You may not yet know why you would want to use already pre-existing Lookuptables (see general install instructions) but for the thunder cluster, 
+please add the following line to your `$HOME/.petscrc`:
 
     -lut_basename /scratch/mpi/mpiaes/m300362/tenstream_LUT/LUT
 
