@@ -165,6 +165,7 @@ Which may output something like this:
     export NETCDFCROOT=/sw/squeeze-x64/netcdf-latest-static-intel15/
     export NETCDFFROOT=/sw/squeeze-x64/netcdf_fortran-latest-static-intel15/
     export HDF5ROOT=/sw/squeeze-x64/hdf5-latest-static/
+    export SZIPROOT=/sw/squeeze-x64/szip-latest-static/
 
     export PETSC_DIR=$MYLIBS/petsc
     export PETSC_ARCH=debug
@@ -194,12 +195,12 @@ Download and compile the sources:
     cd $HOME
     git clone git@github.com:tenstream/tenstream.git
 
-    mkdir -p tenstream/build
+    mkdir tenstream/build
     cd tenstream/build
     
     cmake .. -DSYST:STRING=thunder.intel
 
-This should find NETCDF, HDF5 and PETSc.
+This should find the necessary libraries...
 If not please do not hesitate to contact me.
 
 You should be ready to compile with:
