@@ -5,20 +5,16 @@ This page tries to walk you through all necessary install steps on the thunder l
 ## Load modules:
 This install uses following modules:
 
-    module load intel
-    module load intel_mpi
+    module switch intel intel/15.0.2
+    module switch openmpi openmpi/1.6.5-static-intel15
     module list
 
+I had several problems with other configurations:  
+`intel_mpi` compiles but I couldn't get it to run on thunder -- it kept not accepting the mpd -- if anyone knows how to run with IntelMPI, please return here.  
+Early OpenMPI versions 1.8.x have a known bug and lead to deadlocks in PETSc -- more recent versions 1.8.8 should have this fixed but is not yet available at zmaw.
 
-Here, this looks like this:
+So for the time being, just stick with the old OpenMPI.
 
-    Currently Loaded Modulefiles:
-     1) jdk/1.8.0_45       7) gmt/default       13) mathematica/9.0.1 
-     2) intel/default      8) grads/2.0.a9      14) cdo/default       
-     3) pgi/default        9) matlab/default    15) default           
-     4) r/default         10) ncl/default       16) intel_mpi/4.1     
-     5) sun/12.2          11) idl/default       
-     6) ferret/default    12) inspector/2013   
 
 Additionally use netcdf and hdf5 from:
 
@@ -91,9 +87,9 @@ We may just put this into a config file:
     export PETSC_ARCH=debug
     make clean
     ./configure                           \
-      --with-cc=$(which mpiicc)           \
-      --with-fc=$(which mpiifort)         \
-      --with-cxx=$(which mpiicpc)         \
+      --with-cc=$(which mpicc)            \
+      --with-fc=$(which mpif90)           \
+      --with-cxx=$(which mpicxx)          \
       --with-shared-libraries=0           \
       --with-blas-lapack-dir=$MKL         \
       --with-fortran                      \
@@ -102,7 +98,7 @@ We may just put this into a config file:
       --with-valgrind-dir=/usr            \
       --with-netcdf-dir=$NETCDFCROOT      \
       --with-hdf5-dir=$HDF5ROOT           \
-      LIBS="-LSZIPROOT/lib -lsz "
+      LIBS="-L$SZIPROOT/lib -lsz "
       COPTFLAGS='-O0 -mkl' \
       FOPTFLAGS='-O0 -mkl' \
       \
@@ -111,9 +107,9 @@ We may just put this into a config file:
     export PETSC_ARCH=fast_single
     make clean
     ./configure                           \
-      --with-cc=$(which mpiicc)           \
-      --with-fc=$(which mpiifort)         \
-      --with-cxx=$(which mpiicpc)         \
+      --with-cc=$(which mpicc)            \
+      --with-fc=$(which mpif90)           \
+      --with-cxx=$(which mpicxx)          \
       --with-shared-libraries=0           \
       --with-blas-lapack-dir=$MKL         \
       --with-fortran                      \
@@ -124,7 +120,7 @@ We may just put this into a config file:
       --with-valgrind-dir=/usr            \
       --with-netcdf-dir=$NETCDFCROOT      \
       --with-hdf5-dir=$HDF5ROOT           \
-      LIBS="-LSZIPROOT/lib -lsz "
+      LIBS="-L$SZIPROOT/lib -lsz "
       COPTFLAGS='-O3 -no-prec-div -mkl -fno-omit-frame-pointer' \
       FOPTFLAGS='-O3 -no-prec-div -mkl -fno-omit-frame-pointer' \
       \
@@ -140,7 +136,7 @@ Check if PETSc works:
     cd $PETSC_DIR 
     make streams NPMAX=8
 
-Dont worry if that complains about a missing scheduler, just run it interactively:
+If that complains, try running it directly:
 
     cd $PETSC_DIR/src/benchmarks/streams
     mpirun -np 8 ./MPIVersion
