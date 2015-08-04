@@ -9,11 +9,7 @@ This install uses following modules:
     module switch openmpi openmpi/1.6.5-static-intel15
     module list
 
-I had several problems with other configurations:  
-`intel_mpi` compiles but I couldn't get it to run on thunder -- it kept not accepting the mpd -- if anyone knows how to run with IntelMPI, please return here.  
-Early OpenMPI versions 1.8.x have a known bug and lead to deadlocks in PETSc -- more recent versions 1.8.8 should have this fixed but is not yet available at zmaw.
 
-So for the time being, just stick with the old OpenMPI.
 
 
 Additionally use netcdf and hdf5 from:
@@ -23,10 +19,17 @@ Additionally use netcdf and hdf5 from:
     export HDF5ROOT=/sw/squeeze-x64/hdf5-latest-static/
     export SZIPROOT=/sw/squeeze-x64/szip-latest-static/
 
-I had problems with netcdf-latest.
-First of all latest does not point to the latest versions.
-Secondly, I had no luck with the most current versions either.... I could not resolve some issues with intel_memmove.  
-For now, please just use those listed above
+I had several problems with other configurations:
+
+1. `intel_mpi` compiles but I couldn't get it to run on the thunder cluster -- it kept not accepting the scheduler (not with srun nor with mpiexec) -- if anyone knows how to run with IntelMPI, please return here.  
+
+2. Early OpenMPI versions 1.8.x have a known bug and lead to deadlocks in PETSc -- more recent versions 1.8.8 should have this fixed but is not yet available at zmaw.
+
+
+3. Problems with netcdf-latest:
+I had no luck with the most current versions either.... I could not resolve some issues with missing symbols from intel_memmove.  
+
+For now, just use those listed above
 
 You may put your custom libraries wherever, but lets use `$HOME/libs` here...
 
@@ -154,9 +157,9 @@ Which may output something like this:
     cat > $HOME/.init_tenstr_env << EOFINIT
     
     export MYLIBS=$HOME/libs
-    
-    module load intel
-    module load intel_mpi
+
+    module switch intel intel/15.0.2
+    module switch openmpi openmpi/1.6.5-static-intel15
 
     export NETCDFCROOT=/sw/squeeze-x64/netcdf-latest-static-intel15/
     export NETCDFFROOT=/sw/squeeze-x64/netcdf_fortran-latest-static-intel15/
