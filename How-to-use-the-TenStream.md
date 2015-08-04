@@ -1,5 +1,3 @@
-## How to use the TenStream
-
 General hints on how to start using the solver from a users perspective.
 
 After you installed the library and a host-model which actually uses the solver, you probably wonder what will happen if you start it?
@@ -25,10 +23,17 @@ which will compute the LUT for 8 direct and 10 diffuse streams for a horizontal 
 
 Following are some basenames to share the LUT's at specific sites:
 
-* Meteorological Institute Munich, LMU :: `-lut_basename /home/opt/cosmo_tica_lib/tenstream/optpropLUT/LUT`
-* Thunder, MPI, Hamburg :: `-lut_basename /scratch/mpi/mpiaes/m300362/tenstream_LUT/LUT`
-* Blizzard, DKRZ, Hamburg :: `-lut_basename /scratch/b/b380246/tenstream_LUT/LUT`
-* Mistral, DKRZ, Hamburg :: `-lut_basename /scratch/b/b380246/tenstream_LUT/LUT`
+* Meteorological Institute Munich, LMU ::  
+`-lut_basename /home/opt/cosmo_tica_lib/tenstream/optpropLUT/LUT`
+
+* Thunder, MPI, Hamburg ::  
+`-lut_basename /scratch/mpi/mpiaes/m300362/tenstream_LUT/LUT`
+
+* Blizzard, DKRZ, Hamburg ::  
+`-lut_basename /scratch/b/b380246/tenstream_LUT/LUT`
+
+* Mistral, DKRZ, Hamburg ::  
+`-lut_basename /scratch/b/b380246/tenstream_LUT/LUT`
  
 There is currently no global repository for these LUT's but if someone has the capacity to host these, please get in touch!
 
