@@ -66,7 +66,8 @@ Print runtime statistics at the end of a run (see where the time is spent) and s
 ### Matrix solver
 The default behaviour of the TenStream is to use a BiConjugateGradient iterative solver and as preconditioner an incomplete-LU factorization with a fill-level of 1 on each processor without overlap.
 
-This is a very cheap preconditioner but fails to scale for highly parallel runs -- there it might be better to use a multigrid preconditioner.
+This is a very cheap preconditioner but fails to scale for high resolution and highly parallel runs -- there it might be better to use a multigrid preconditioner.
+The solver is entirely configured using command-line options.
 
 #### Examples for solver options:
 The direct and the diffuse solvers have the respective prefixes `-dir_` and `-diff_`
