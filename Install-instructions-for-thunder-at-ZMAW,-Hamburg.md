@@ -203,16 +203,32 @@ You should be ready to compile with:
 
     make -j 8
 
-The site specific installation procedure ends here and you may head on to the more general part on how to use the TenStream solver.
+This should create some binaries in `build/bin` and more importantly the TenStream library in `build/lib/`.
+Congratulations, the TenStream installation is finished -- next step is to couple it to a host model.
+In this example, we will furthermore configure the UCLA-LES to run with the TenStream solver.
 
-Just one more thing...  
-You may not yet know why you would want to use already pre-existing Lookuptables (see general install instructions) but for the thunder cluster, 
-please add the following line to your `$HOME/.petscrc`:
+## Install the UCLA-LES to run with the TenStream solver
 
-    -lut_basename /scratch/mpi/mpiaes/m300362/tenstream_LUT/LUT
+If you dont have a copy yet from UCLA-LES, download it:
+
+    cd $HOME
+    git clone git@github.com/uclales/uclales.git
+    mkdir -p uclales/build
+
+The 3D-Radiation interface is not yet in the master-branch --> change branch to jakubfabian:
+
+    git checkout origin/jakubfabian -b jakubfabian
+
+This will create a local branch named jakubfabian which tracks the according remote branch.
+
+Now we may try to build UCLA-LES with TenStream enabled:
+  
+    cd build
+    cmake .. -DSYST:STRING=thunder.tenstr.intel -DWITH_TENSTREAM=yes
+    make -j8
+
+If cmake did not work, please have a look at the site-specific config file at `uclales/config/thunder.tenstr.intel.cmake` and if you encounter any more problems, don't hesitate to contribute!
 
 
+The site specific installation procedure ends here and you may head on to the more general part on [[How to use the TenStream]] solver.
 
-
-
-    
