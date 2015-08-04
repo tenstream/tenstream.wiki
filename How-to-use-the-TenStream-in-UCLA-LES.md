@@ -2,7 +2,7 @@
 
 UCLA-LES is available at [www.github.com/uclales/uclales] 
 The coupling with the TenStream solver is not in the master branch but available at branch `jakubfabian`  
-[github.com/uclales/tree/jakubfabian]
+[www.github.com/uclales/tree/jakubfabian]
 
 #### Quick Install
 Download UCLA-LES and checkout `jakubfabian` branch:
