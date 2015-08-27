@@ -9,3 +9,5 @@ If you have any problems, please don't hesitate to contact me or contribute here
 [[How to use the TenStream in UCLA-LES]]
 
 [[Install instructions for thunder at ZMAW, Hamburg]]
+
+[[Install on Ubuntu 14.04]]
