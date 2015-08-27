@@ -7,6 +7,7 @@ the tenstream-project needs the newest version of petsc, download and install it
 https://github.com/tenstream/tenstream/wiki/Install-instructions-for-thunder-at-ZMAW,-Hamburg#install-the-petsc-library
 
 then export the petsc environment variables needed for the cmake build
+
     export PETSC_DIR=/path/to/petsc/git/directory
     export PETSC_ARCH=debug
 
