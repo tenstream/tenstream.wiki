@@ -80,6 +80,11 @@ One with debugging statements for development and to be sure that everything wor
 Another one for the actual runs, that will use considerably less memory and computational resources.
 
 We may just put this into a config file:
+cd into the petsc git-directory
+
+    cd petsc
+
+and create the configure helper bash script using the following command:
 
     cat > petsc_configure_command.sh << EOFCONF
 
