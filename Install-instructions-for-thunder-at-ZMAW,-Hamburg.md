@@ -101,7 +101,7 @@ We may just put this into a config file:
       --with-valgrind-dir=/usr            \
       --with-netcdf-dir=$NETCDFCROOT      \
       --with-hdf5-dir=$HDF5ROOT           \
-      LIBS="-L$SZIPROOT/lib -lsz "
+      LIBS="-L$SZIPROOT/lib -lsz " \
       COPTFLAGS='-O0 -mkl' \
       FOPTFLAGS='-O0 -mkl' \
       \
@@ -123,7 +123,7 @@ We may just put this into a config file:
       --with-valgrind-dir=/usr            \
       --with-netcdf-dir=$NETCDFCROOT      \
       --with-hdf5-dir=$HDF5ROOT           \
-      LIBS="-L$SZIPROOT/lib -lsz "
+      LIBS="-L$SZIPROOT/lib -lsz " \
       COPTFLAGS='-O3 -no-prec-div -mkl -fno-omit-frame-pointer' \
       FOPTFLAGS='-O3 -no-prec-div -mkl -fno-omit-frame-pointer' \
       \
