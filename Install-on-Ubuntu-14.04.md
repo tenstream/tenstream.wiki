@@ -1,10 +1,10 @@
-# Compile the tenstream algorithm under Ubuntu
+# How to compile the TenStream algorithm under Ubuntu
 
     sudo apt-get install gfortran openmpi-bin cmake libhdf5-mpi-dev libopenmpi-dev doxygen libnetcdf-dev libhdf5-openmpi-dev libhdf5-dev
 
 the tenstream-project needs the newest version of petsc, download and install it following this tutorial
 
-https://github.com/tenstream/tenstream/wiki/Install-instructions-for-thunder-at-ZMAW,-Hamburg#install-the-petsc-library
+[[Install instructions for thunder at ZMAW, Hamburg#install-the-petsc-library]]
 
 then export the petsc environment variables needed for the cmake build
 
