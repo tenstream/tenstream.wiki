@@ -5,7 +5,6 @@ After you installed the library and a host-model which actually uses the solver,
 ### Look-Up-Tables
 Before we can compute any Radiative Transfer, we need the Look-Up-Tables for the voxel radiation-transport coefficients. Computing the LUT's is a lenghty business.
 
-No worries, the necessary will be computed automatically if they are not available.
 The solver will search for the LUT's in the location where the `lut_basename` variable points to.
 This is by default set to the local directory.
 It is a good idea to pick a single location so that you don't compute the same LUT for every simulation that you want to do.
@@ -20,16 +19,23 @@ If you want to compute the LUT independently, you may run:
     mpirun   ~/tenstream/build/createLUT 8_10
 
 which will compute the LUT for 8 direct and 10 diffuse streams. For further details look into the code....
-However, computing the LUTs takes a while and is only useful if you want to tweak specific details about the transfer coefficients.
+However, computing the LUTs takes a long time and is only useful if you want to tweak specific details about the transfer coefficients.
 
 The default tables are available at
 <https://www.meteo.physik.uni-muenchen.de/~Fabian.Jakub/TenstreamLUT/>
-You may download all of them e.g. with wget
+You may download the default Tenstream Tables for 3 direct and 10 diffuse streams e.g. with 
 
-    wget -q -cN -r -l 1 -nd -nH -A 'LUT*' https://www.meteo.physik.uni-muenchen.de/~Fabian.Jakub/TenstreamLUT/
+    misc/download_LUT.sh direct_3_10
+    misc/download_LUT.sh diffuse_10
 
 ### The solver options
-The radiation solver is primarily configured by command line options, these can be given at the program call or be placed in the options file at `$HOME/.petscrc` while commandline options get preference over those specified in `.petscrc`
+The radiation solver is primarily configured via command line options,
+these can also be provided in options files (one option per line) at
+
+  * `$HOME/.petscrc` 
+  * `./tenstream.options`
+
+while commandline options get preference over those specified in options files.
 For a detailed description of the PETSc options, please refer to the excellent PETSc documentation.
 Here, we just give some examples of switches concerning the overall RT solvers.
 
